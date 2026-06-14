@@ -1,125 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
+
+<head>
+    <meta charset="UTF-8">
     <title>Thư viện ảnh tương tác</title>
     <style>
-      /* Căn giữa toàn bộ nội dung */
-      body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        background-color: #f4f4f4;
-        margin: 0;
-        padding: 20px;
-      }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
 
-      h1 {
-        color: #333;
-      }
+        h1 {
+            color: #333;
+        }
 
-      /* Định dạng cho khung hiển thị lớn */
-      #image {
-        width: 80%;
-        height: 300px;
-        border: 5px solid #333;
-        margin: 20px auto;
-        background-color: #8e8e8e;
-        background-size: cover;
-        background-position: center;
-        color: #fff;
-        line-height: 300px;
-        font-size: 20px;
-        font-weight: bold;
-        text-shadow: 1px 1px 4px #000; /* Giúp chữ dễ đọc hơn trên nền ảnh */
-      }
+        #image {
+            width: 80%;
+            height: 300px;
+            border: 5px solid #333;
+            margin: 20px auto;
+            background-color: #8e8e8e;
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            line-height: 300px;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px #000;
+        }
 
-      /* Định dạng cho các ảnh nhỏ bên dưới */
-      .preview {
-        width: 150px;
-        height: 100px;
-        border: 3px solid #ccc;
-        margin: 10px;
-        cursor: pointer;
-      }
+        .preview {
+            width: 150px;
+            height: 100px;
+            border: 3px solid #ccc;
+            margin: 10px;
+            cursor: pointer;
+        }
 
-      /* Thêm định dạng khi di chuột hoặc khi dùng phím TAB chọn ảnh (Focus) */
-      .preview:hover,
-      .preview:focus {
-        border-color: #333;
-        outline: none; /* Xóa viền xanh mặc định của trình duyệt để đồng bộ */
-      }
+        .preview:hover, .preview:focus {
+            border-color: #333;
+            outline: none;
+        }
     </style>
-  </head>
+</head>
 
-  <body>
+<body>
+
     <h1>Thư viện ảnh tương tác của tôi</h1>
 
-    <div id="image">
-      Di chuột hoặc sử dụng phím Tab để hiển thị hình ảnh ở đây
-    </div>
+    <div id="image">Di chuột hoặc sử dụng phím Tab để hiển thị hình ảnh ở đây</div>
 
     <div>
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500"
-        alt="Cảnh thung lũng núi non hùng vĩ"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=500"
+            alt="Cảnh thung lũng núi non hùng vĩ" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
 
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500"
-        alt="Cánh đồng sương mù ban mai"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500"
+            alt="Cánh đồng sương mù ban mai" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
 
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=500"
-        alt="Con đường mòn trong rừng hoang sơ"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=500"
+            alt="Con đường mòn trong rừng hoang sơ" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
 
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500"
-        alt="Cảnh hoàng hôn trên đỉnh núi cao"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500"
+            alt="Cảnh hoàng hôn trên đỉnh núi cao" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
 
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=500"
-        alt="Ánh nắng len lỏi qua tán cây rừng"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=500"
+            alt="Ánh nắng len lỏi qua tán cây rừng" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
 
-      <img
-        class="preview"
-        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500"
-        alt="Dòng suối nhỏ chảy trong rừng sâu"
-        onmouseover="upDate(this)"
-        onmouseout="unDo()"
-        onfocus="upDate(this)"
-        onblur="unDo()"
-      />
+        <img class="preview" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500"
+            alt="Dòng suối nhỏ chảy trong rừng sâu" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()">
     </div>
 
     <script src="script.js"></script>
-  </body>
+</body>
+
 </html>
